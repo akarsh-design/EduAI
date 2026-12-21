@@ -30,7 +30,7 @@ except Exception:
 try:
     model = st.secrets["OPENAI_MODEL"]
 except Exception:
-    model = "gpt-6.3-astra"
+    model = "gpt-6-luna"
 
 st.divider()
 

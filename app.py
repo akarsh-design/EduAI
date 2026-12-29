@@ -117,12 +117,9 @@ if prompt:
                 "content": answer
             })
 
-        except Exception:
-            st.error(
-                "We couldn't complete your request. "
-                "Please check the API configuration "
-                "and try again."
-            )
+        except Exception as e:
+    st.error("EduAI API Error")
+    st.code(str(e))
 
 st.divider()
 

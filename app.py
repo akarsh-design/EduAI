@@ -69,10 +69,8 @@ prompt = st.chat_input(
 if prompt:
 
     if not api_key:
-        st.warning(
-            "AI connection is not configured yet. "
-            "EduAI is waiting for its secure API setup."
-        )
+    st.error("OpenAI API key is missing.")
+    st.stop()
 
     else:
         try:

@@ -262,7 +262,13 @@ subject = st.sidebar.selectbox(
 
 page = st.sidebar.radio(
     "Choose section",
-    ["Dashboard", "Smart Notes", "Practice Quiz", "Progress Tracker"]
+    [
+        "Dashboard",
+        "Smart Notes",
+        "Practice Quiz",
+        "Study Planner",
+        "Progress Tracker"
+    ]
 )
 
 # DASHBOARD
@@ -368,7 +374,74 @@ elif page == "Practice Quiz":
                         f"Q{i + 1}: Correct answer: {q[2]}. {q[3]}"
                     )
 
-# PROGRESS TRACKER
+# PROGRESS TRACKER 
+# STUDY PLANNER
+elif page == "Study Planner":
+    st.header("📅 Your Study Planner")
+    st.write("Organise your daily learning goals.")
+
+    with st.form("add_task_form"):
+        task_name = st.text_input("What do you want to study?")
+        
+        task_subject = st.selectbox(
+            "Choose subject",
+            list(notes.keys())
+        )
+
+        duration = st.selectbox(
+            "Study duration",
+            ["15 minutes", "30 minutes", "45 minutes",
+             "1 hour", "1.5 hours", "2 hours"]
+        )
+
+        add_task = st.form_submit_button("Add study task")
+
+    if add_task:
+        if task_name.strip():
+            st.session_state.planner_tasks.append({
+                "name": task_name.strip(),
+                "subject": task_subject,
+                "duration": duration,
+                "done": False
+            })
+            st.success("Study task added!")
+        else:
+            st.warning("Please enter a task name.")
+
+    st.divider()
+    st.subheader("Your study tasks")
+
+    if not st.session_state.planner_tasks:
+        st.info("No tasks yet. Add your first study task above.")
+    else:
+        completed_count = sum(
+            task["done"]
+            for task in st.session_state.planner_tasks
+        )
+
+        total_count = len(st.session_state.planner_tasks)
+
+        st.progress(completed_count / total_count)
+        st.write(
+            f"Completed {completed_count} of {total_count} tasks."
+        )
+
+        for i, task in enumerate(st.session_state.planner_tasks):
+            col1, col2 = st.columns([4, 1])
+
+            with col1:
+                task["done"] = st.checkbox(
+                    f"{task['name']} — {task['subject']} "
+                    f"({task['duration']})",
+                    value=task["done"],
+                    key=f"planner_task_{i}"
+                )
+
+            with col2:
+                if st.button("Delete", key=f"delete_task_{i}"):
+                    st.session_state.planner_tasks.pop(i)
+                    st.rerun()
+
 elif page == "Progress Tracker":
     st.header("📊 Your Progress")
 
@@ -396,7 +469,8 @@ elif page == "Progress Tracker":
             )
     else:
         st.info("Your quiz results will appear here.")
-
+if "planner_tasks" not in st.session_state:
+    st.session_state.planner_tasks = []
 # FOOTER
 st.divider()
 st.caption("EduAI | Learn. Practice. Improve. | Version 1.5")

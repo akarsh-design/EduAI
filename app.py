@@ -1,221 +1,395 @@
 
 import streamlit as st
 
-# ---------------------------------
-# EDUAI - VERSION 1 (NO API)
-# ---------------------------------
-
 st.set_page_config(
-    page_title="EduAI - Study Assistant",
+    page_title="EduAI | Your Study Assistant",
     page_icon="📚",
     layout="wide"
 )
 
+# -------------------------------
+# EDUAI CLASS 10 CBSE - VERSION 1.5
+# -------------------------------
+
 st.title("📚 EduAI")
 st.subheader("Learn. Practice. Improve.")
-st.write("Your personal study companion.")
+st.caption("Your personal Class 10 study companion")
 
-# Subjects and sample learning content
-study_content = {
+# STUDY MATERIAL
+notes = {
     "Mathematics": {
-        "Real Numbers": "Real numbers include rational and irrational numbers. The Fundamental Theorem of Arithmetic states that every composite number can be expressed as a product of primes uniquely, apart from the order of the factors.",
-        "Polynomials": "A polynomial is an algebraic expression containing variables with non-negative integer powers. The zeroes of a polynomial are the values of the variable for which the polynomial becomes zero.",
-        "Quadratic Equations": "A quadratic equation has the standard form ax² + bx + c = 0, where a is not zero. Its roots can be found using the quadratic formula."
+        "Real Numbers": """
+### Fundamental Theorem of Arithmetic
+Every composite number can be expressed as a product of primes uniquely, apart from the order of the factors.
+
+### Important concepts
+- Euclid's Division Algorithm
+- HCF and LCM
+- Prime factorisation
+- Irrational numbers
+""",
+        "Polynomials": """
+### What is a polynomial?
+An expression containing variables with non-negative integer powers.
+
+### Important concepts
+- Zeroes of a polynomial
+- Relationship between zeroes and coefficients
+- Division algorithm for polynomials
+""",
+        "Quadratic Equations": """
+### Standard form
+ax² + bx + c = 0, where a ≠ 0.
+
+### Quadratic formula
+x = (-b ± √(b² - 4ac)) / 2a
+
+### Discriminant
+D = b² - 4ac
+
+- D > 0: Two distinct real roots.
+- D = 0: Two equal real roots.
+- D < 0: No real roots.
+"""
     },
     "Science": {
-        "Life Processes": "Life processes are essential activities performed by living organisms to maintain life. They include nutrition, respiration, transportation and excretion.",
-        "Control and Coordination": "The nervous system and hormones coordinate activities in the human body. Neurons transmit messages called nerve impulses.",
-        "Electricity": "Electric current is the rate of flow of electric charge. Ohm's law states that V = IR, where V is potential difference, I is current and R is resistance."
-    },
-    "English": {
-        "Reading Skills": "Read a passage carefully, identify its central idea, and use evidence from the passage to answer questions.",
-        "Writing Skills": "Good writing should be clear, organised and appropriate to its purpose and audience.",
-        "Grammar": "Grammar helps us arrange words correctly to communicate meaning clearly."
+        "Life Processes": """
+### Main life processes
+1. Nutrition
+2. Respiration
+3. Transportation
+4. Excretion
+
+### Important points
+- Photosynthesis prepares food in green plants.
+- Respiration releases energy from food.
+- The human heart pumps blood throughout the body.
+- Kidneys help remove metabolic wastes.
+""",
+        "Electricity": """
+### Important formulas
+- V = IR
+- P = VI
+- P = I²R
+- P = V²/R
+
+### SI units
+- Current: Ampere
+- Potential difference: Volt
+- Resistance: Ohm
+- Power: Watt
+""",
+        "Chemical Reactions": """
+### Types of chemical reactions
+- Combination
+- Decomposition
+- Displacement
+- Double displacement
+- Oxidation and reduction
+
+Always balance a chemical equation to maintain the conservation of mass.
+"""
     },
     "Social Science": {
-        "Nationalism in Europe": "Nationalism is a feeling of collective identity and belonging among people who share a common history, culture or political aspirations.",
-        "Resources and Development": "Resources are materials available in the environment that can be used to satisfy human needs.",
-        "Power Sharing": "Power sharing distributes power among different organs, levels and groups in a democracy."
+        "Nationalism in Europe": """
+### Important concepts
+- Rise of nationalism
+- French Revolution
+- Unification of Germany
+- Unification of Italy
+- The role of culture in nationalism
+
+Nationalism created a sense of collective identity among people.
+""",
+        "Resources and Development": """
+### Types of resources
+- Natural resources
+- Human-made resources
+- Human resources
+
+### Resource planning
+1. Identification and inventory of resources.
+2. Developing a planning structure.
+3. Matching resource development with national plans.
+""",
+        "Power Sharing": """
+### Why is power sharing important?
+- Reduces social conflict.
+- Strengthens democracy.
+- Promotes political stability.
+
+Power can be shared among different organs and levels of government.
+"""
     },
-    "Computer Science": {
-        "Introduction to Python": "Python is a high-level programming language. It is commonly used for automation, data analysis and application development."
+    "English": {
+        "Reading Skills": """
+### Reading comprehension
+- Read the passage carefully.
+- Identify the central idea.
+- Find supporting details.
+- Answer using evidence from the passage.
+""",
+        "Writing Skills": """
+### Writing essentials
+- Follow the required format.
+- Use clear and appropriate language.
+- Organise ideas into paragraphs.
+- Check grammar and spelling.
+""",
+        "Grammar": """
+### Grammar revision
+- Tenses
+- Modals
+- Determiners
+- Reported speech
+- Subject-verb agreement
+"""
+    },
+    "Artificial Intelligence": {
+        "Introduction to AI": """
+### What is Artificial Intelligence?
+AI is the ability of computer systems to perform tasks that normally require human intelligence.
+
+### Three important domains
+- Data
+- Computer Vision
+- Natural Language Processing
+""",
+        "Machine Learning": """
+Machine Learning is a branch of AI in which computers learn patterns from data.
+
+### Main types
+- Supervised learning
+- Unsupervised learning
+- Reinforcement learning
+""",
+        "AI Ethics": """
+### Responsible AI
+- Fairness
+- Privacy
+- Transparency
+- Accountability
+- Safety
+
+AI systems should be designed and used responsibly.
+"""
     }
 }
 
-# Sample quizzes
-quiz_data = {
+# QUIZ BANK
+quizzes = {
     "Mathematics": [
-        {
-            "question": "What is the degree of 5x² + 3x + 7?",
-            "options": ["1", "2", "3", "0"],
-            "answer": "2"
-        },
-        {
-            "question": "Which number is irrational?",
-            "options": ["2", "4", "√2", "9"],
-            "answer": "√2"
-        }
+        ("What is the degree of 5x² + 3x + 7?",
+         ["1", "2", "3", "0"], "2",
+         "The highest power of x is 2."),
+        ("What is the discriminant of ax² + bx + c = 0?",
+         ["b² + 4ac", "b² - 4ac", "2a", "a + b + c"],
+         "b² - 4ac", "The discriminant is D = b² - 4ac."),
+        ("Which of these is irrational?",
+         ["2", "4", "√2", "9"],
+         "√2", "√2 cannot be expressed as a ratio of integers.")
     ],
     "Science": [
-        {
-            "question": "Which gas is used in aerobic respiration?",
-            "options": ["Nitrogen", "Oxygen", "Hydrogen", "Helium"],
-            "answer": "Oxygen"
-        },
-        {
-            "question": "What is the SI unit of electric current?",
-            "options": ["Volt", "Ohm", "Ampere", "Watt"],
-            "answer": "Ampere"
-        }
-    ],
-    "English": [
-        {
-            "question": "Which is a noun?",
-            "options": ["Quickly", "Beautiful", "Honesty", "Run"],
-            "answer": "Honesty"
-        }
+        ("Which gas is used in aerobic respiration?",
+         ["Nitrogen", "Oxygen", "Hydrogen", "Helium"],
+         "Oxygen", "Oxygen helps release energy from food."),
+        ("What is the SI unit of electric current?",
+         ["Volt", "Ohm", "Ampere", "Watt"],
+         "Ampere", "Electric current is measured in amperes."),
+        ("Which organ filters blood to form urine?",
+         ["Heart", "Lungs", "Kidneys", "Stomach"],
+         "Kidneys", "Kidneys filter blood and help form urine.")
     ],
     "Social Science": [
-        {
-            "question": "What does democracy mean?",
-            "options": [
-                "Rule by one person",
-                "Rule by the people",
-                "Rule by the army",
-                "Rule by a king"
-            ],
-            "answer": "Rule by the people"
-        }
+        ("In which country did the French Revolution begin?",
+         ["Germany", "France", "Italy", "Russia"],
+         "France", "The French Revolution began in France."),
+        ("What is a major feature of democracy?",
+         ["Hereditary rule", "People's participation",
+          "Military rule", "One-party dictatorship"],
+         "People's participation",
+         "Democracy involves participation by citizens."),
+        ("Which is a natural resource?",
+         ["Road", "Bridge", "Water", "Machine"],
+         "Water", "Water is a naturally occurring resource.")
     ],
-    "Computer Science": [
-        {
-            "question": "Which function displays output in Python?",
-            "options": ["input()", "print()", "show()", "write()"],
-            "answer": "print()"
-        }
+    "English": [
+        ("Which word is a noun?",
+         ["Quickly", "Beautiful", "Honesty", "Run"],
+         "Honesty", "Honesty names a quality and is a noun."),
+        ("Choose the correct sentence.",
+         ["She go to school.", "She goes to school.",
+          "She going school.", "She gone school."],
+         "She goes to school.",
+         "A singular subject takes 'goes' in the simple present."),
+        ("Which is a synonym of 'rapid'?",
+         ["Slow", "Fast", "Weak", "Late"],
+         "Fast", "Rapid means fast.")
+    ],
+    "Artificial Intelligence": [
+        ("What does AI stand for?",
+         ["Automated Internet", "Artificial Intelligence",
+          "Advanced Information", "Applied Interface"],
+         "Artificial Intelligence", "AI means Artificial Intelligence."),
+        ("Which is a branch of AI?",
+         ["Machine Learning", "Word Processing",
+          "Web Browsing", "File Storage"],
+         "Machine Learning", "Machine Learning is a branch of AI."),
+        ("Which is an AI ethics principle?",
+         ["Privacy", "Deception", "Discrimination", "Secrecy"],
+         "Privacy", "Protecting people's privacy is important in AI.")
     ]
 }
 
-# Sidebar
-st.sidebar.title("📚 EduAI Menu")
+# SESSION DATA
+if "completed" not in st.session_state:
+    st.session_state.completed = []
 
-grade = st.sidebar.selectbox(
-    "Select your class",
-    ["Class 6", "Class 7", "Class 8", "Class 9",
-     "Class 10", "Class 11", "Class 12", "Other"]
-)
+if "results" not in st.session_state:
+    st.session_state.results = []
+
+if "last_quiz" not in st.session_state:
+    st.session_state.last_quiz = None
+
+# SIDEBAR
+st.sidebar.title("📚 EduAI")
+st.sidebar.caption("Class 10 CBSE")
 
 subject = st.sidebar.selectbox(
-    "Choose a subject",
-    list(study_content.keys())
+    "Select subject",
+    list(notes.keys())
 )
 
 page = st.sidebar.radio(
-    "Navigate",
+    "Choose section",
     ["Dashboard", "Smart Notes", "Practice Quiz", "Progress Tracker"]
 )
 
-# Session data
-if "completed_topics" not in st.session_state:
-    st.session_state.completed_topics = []
-
-if "quiz_results" not in st.session_state:
-    st.session_state.quiz_results = []
-
-# Dashboard
+# DASHBOARD
 if page == "Dashboard":
-    st.header("🏠 Study Dashboard")
-    st.write(f"Welcome to EduAI! You are studying **{grade}**.")
+    st.header("🏠 Your Study Dashboard")
 
-    st.subheader("Your learning areas")
+    st.success("Welcome to EduAI! Your learning journey starts here.")
 
-    for name in study_content:
-        st.write(f"📖 {name}: {len(study_content[name])} sample topics")
+    col1, col2, col3 = st.columns(3)
 
-    st.info(
-        "Choose Smart Notes to study or Practice Quiz "
-        "to test your understanding."
-    )
+    col1.metric("Subjects", len(notes))
+    col2.metric("Topics available", sum(len(v) for v in notes.values()))
+    col3.metric("Completed topics", len(st.session_state.completed))
 
-# Smart Notes
+    st.subheader("Your subjects")
+
+    for name, topics in notes.items():
+        st.write(f"📘 **{name}** — {len(topics)} topics")
+
+    st.info("Use the sidebar to open notes, attempt quizzes and track your progress.")
+
+# SMART NOTES
 elif page == "Smart Notes":
     st.header("📖 Smart Notes")
     st.write(f"Subject: **{subject}**")
 
     topic = st.selectbox(
-        "Choose a topic",
-        list(study_content[subject].keys())
+        "Choose a chapter or topic",
+        list(notes[subject].keys())
     )
 
-    st.subheader(topic)
-    st.write(study_content[subject][topic])
+    st.markdown(notes[subject][topic])
 
-    if st.button("Mark topic as completed"):
-        if topic not in st.session_state.completed_topics:
-            st.session_state.completed_topics.append(topic)
-            st.success("Topic marked as completed!")
+    topic_id = f"{subject} - {topic}"
 
-    if topic in st.session_state.completed_topics:
-        st.success("You have completed this topic.")
+    if topic_id in st.session_state.completed:
+        st.success("✅ You have completed this topic.")
+    elif st.button("Mark as completed"):
+        st.session_state.completed.append(topic_id)
+        st.success("Topic completed!")
 
-# Practice Quiz
+# QUIZ
 elif page == "Practice Quiz":
     st.header("📝 Practice Quiz")
-    questions = quiz_data[subject]
+    st.write(f"Subject: **{subject}**")
+    st.caption("Answer all questions and submit to see your result.")
 
-    if "quiz_answers" not in st.session_state:
-        st.session_state.quiz_answers = {}
+    questions = quizzes[subject]
 
-    for i, q in enumerate(questions):
-        st.write(f"**Question {i + 1}: {q['question']}**")
-
-        st.session_state.quiz_answers[i] = st.radio(
-            "Choose your answer:",
-            q["options"],
-            key=f"{subject}_question_{i}"
-        )
-
-    if st.button("Submit Quiz"):
-        score = 0
+    with st.form("quiz_form"):
+        answers = []
 
         for i, q in enumerate(questions):
-            if st.session_state.quiz_answers.get(i) == q["answer"]:
-                score += 1
+            st.write(f"**Q{i + 1}. {q[0]}**")
+            answer = st.radio(
+                "Select your answer",
+                q[1],
+                index=None,
+                key=f"{subject}_{i}"
+            )
+            answers.append(answer)
 
-        st.session_state.quiz_results.append({
+        submitted = st.form_submit_button("Submit Quiz")
+
+    if submitted:
+        score = sum(
+            answers[i] == q[2]
+            for i, q in enumerate(questions)
+        )
+
+        st.session_state.last_quiz = {
+            "subject": subject,
+            "score": score,
+            "total": len(questions),
+            "answers": answers
+        }
+
+        st.session_state.results.append({
             "subject": subject,
             "score": score,
             "total": len(questions)
         })
 
-        st.success(
-            f"You scored {score} out of {len(questions)}!"
-        )
+    if st.session_state.last_quiz:
+        result = st.session_state.last_quiz
 
-        for i, q in enumerate(questions):
-            if st.session_state.quiz_answers.get(i) == q["answer"]:
-                st.write(f"✅ Question {i + 1}: Correct")
-            else:
-                st.write(
-                    f"❌ Question {i + 1}: Correct answer: {q['answer']}"
-                )
+        if result["subject"] == subject:
+            st.divider()
+            st.subheader("Your result")
 
-# Progress Tracker
+            st.metric(
+                "Score",
+                f"{result['score']} / {result['total']}"
+            )
+
+            st.progress(result["score"] / result["total"])
+
+            for i, q in enumerate(questions):
+                if result["answers"][i] == q[2]:
+                    st.success(f"Q{i + 1}: Correct! {q[3]}")
+                else:
+                    st.error(
+                        f"Q{i + 1}: Correct answer: {q[2]}. {q[3]}"
+                    )
+
+# PROGRESS TRACKER
 elif page == "Progress Tracker":
-    st.header("📊 Progress Tracker")
+    st.header("📊 Your Progress")
+
+    st.metric(
+        "Topics completed",
+        len(st.session_state.completed)
+    )
 
     st.subheader("Completed topics")
 
-    if st.session_state.completed_topics:
-        for topic in st.session_state.completed_topics:
+    if st.session_state.completed:
+        for topic in st.session_state.completed:
             st.write(f"✅ {topic}")
     else:
-        st.info("You have not completed any topics yet.")
+        st.info("No completed topics yet.")
 
+    st.divider()
     st.subheader("Quiz history")
 
-    if st.session_state.quiz_results:
-        for result in st.session_state.quiz_results:
+    if st.session_state.results:
+        for result in st.session_state.results:
             st.write(
                 f"📘 {result['subject']}: "
                 f"{result['score']}/{result['total']}"
@@ -223,12 +397,6 @@ elif page == "Progress Tracker":
     else:
         st.info("Your quiz results will appear here.")
 
-    if st.button("Reset progress"):
-        st.session_state.completed_topics = []
-        st.session_state.quiz_results = []
-        st.session_state.quiz_answers = {}
-        st.rerun()
-
-# Footer
+# FOOTER
 st.divider()
-st.caption("EduAI | Learn. Practice. Improve. | Version 1.0")
+st.caption("EduAI | Learn. Practice. Improve. | Version 1.5")
